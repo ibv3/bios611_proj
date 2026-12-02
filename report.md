@@ -38,6 +38,8 @@ To see this, I fit 3 regressions:
 
 ![Linear vs Nonlinear regression of stellar radius vs stellar mass (log-log).](figs/rad_age_2.png)
 
+Unsurprisingly, the nonlinear regression seems to better fit the data than the linear regression.
+
 ![Nonlinear regressions of stellar radius vs stellar mass by age. (Green: nonlinear regression not accounting for age).](figs/rad_age_3.png)
 
 The regression with interactions seems to confirm that among star systems with planets, older stars have larger radii for the same masses. This seems to make sense because most stars tend to increase in size as they age, with exceptions of massive or very small stars, which are less likely (as in part 1) to have planets observed and thus less likely to become noted in this dataset.
