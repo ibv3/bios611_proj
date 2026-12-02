@@ -13,9 +13,9 @@ chmod +x start.sh
 ./start.sh
 ```
 
-This will create the necessary folders and spin a Docker container based on rocker/verse.
+This will create the necessary folders and spin a Docker container based on rocker/verse. Open the container via instructions given in the command line and log into the container.
 
-To generate the report with all figures, run
+To generate the report with all figures, run (inside the container terminal):
 
 ```
 make report.md
