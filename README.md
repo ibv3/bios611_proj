@@ -13,7 +13,13 @@ chmod +x start.sh
 ./start.sh
 ```
 
-This will create the necessary folders and spin a Docker container based on rocker/verse. Open the container via instructions given in the command line and log into the container.
+This will create the necessary folders and spin a Docker container based on rocker/verse. Open the container via instructions given in the command line and log into the container. Run
+
+```
+setwd('work')
+```
+
+To correctly set the home directory.
 
 To generate the report with all figures, run (inside the container terminal):
 

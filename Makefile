@@ -3,9 +3,9 @@ STELLARHOSTS_RAW = $(shell ls -t data/STELLARHOSTS*.csv | head -1)
 all: report.md
 
 clean: 
-	rm data/stellar_hosts.csv
-	rm fig/*
-	rm models/*
+	rm -rf data/stellar_hosts.csv
+	rm -rf figs/*
+	rm -rf models/*
 
 report.md: figs 
 
@@ -18,7 +18,6 @@ data/stellar_hosts.csv: $(STELLARHOSTS_RAW) code/process_stellar_hosts.R
 	Rscript code/process_stellar_hosts.R $<
 
 models/rf_model.rds: data/stellar_hosts.csv code/build_model.R
-	mkdir models
 	Rscript code/build_model.R
 
 figs/stellar_temps.png figs/spectral_types.png: data/stellar_hosts.csv code/stellar_temps.R
@@ -40,7 +39,7 @@ figs/num_plan.png: data/stellar_hosts.csv code/num_plan.R
 	Rscript code/num_plan.R
 
 figs/feat_imp_class_1.png: data/stellar_hosts.csv code/build_model_2.R
-	Rscript build_model_2.R
+	Rscript code/build_model_2.R
 
 	
 
