@@ -63,3 +63,54 @@ To determine the relationship between mellaticity and temperature, I conduct the
 The linear regression shows a statistically significant positive relationship between stellar metallicity and log temperature (beta = 179.65, p = 0.00255). This suggests that stars with higher metallicities tend to have slightly higher temperatures. However, the relationship is very weak, with an R squared value of 0.002119, meaning that metallicity explains only approximately 0.21% of the variation in stellar temperature. Therefore, although the relationship is statistically significant, metallicity alone is not a meaningful predictor of stellar temperature.
 
 ## 
+
+```         
+Call:
+ randomForest(x = train[, features], y = train$sy_pnum, ntree = 1000,      importance = TRUE) 
+               Type of random forest: regression
+                     Number of trees: 1000
+No. of variables tried at each split: 3
+
+          Mean of squared residuals: 0.5614713
+                    % Var explained: 1.88
+```
+
+```         
+> cat("RMSE:", RMSE, "\n")
+RMSE: 0.7711717 
+> cat("MAE:", MAE, "\n")
+MAE: 0.4926223 
+> cat("R-squared:", R2, "\n")
+R-squared: 0.03300869 
+```
+
+```         
+> print(importance_df)
+        Variable Importance
+st_rad    st_rad   35.60542
+st_lum    st_lum   33.92716
+st_dens  st_dens   31.69689
+st_teff  st_teff   31.08985
+st_mass  st_mass   29.83290
+st_logg  st_logg   26.93098
+st_vsin  st_vsin   22.66249
+st_radv  st_radv   19.58451
+st_rotp  st_rotp   15.31072
+st_age    st_age   13.84295
+st_met    st_met   11.96210
+```
+
+```         
+> cor.test(stellar_hosts$st_rad, stellar_hosts$sy_pnum,
++          method = "spearman",
++          exact = FALSE)
+
+    Spearman's rank correlation rho
+
+data:  stellar_hosts$st_rad and stellar_hosts$sy_pnum
+S = 1.9665e+10, p-value = 2.221e-09
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+        rho 
+-0.08644774 
+```
