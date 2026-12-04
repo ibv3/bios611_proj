@@ -96,7 +96,7 @@ The model performed relatively poorly in predicting the number of planets based 
 
 The most predictive feature extracted from the model was stellar radius, with the second highly predictive feature being luminance. This may be because these features are closely related via Stefan Boltzmann Law. In fact, the top 5 features all seem to be related to star size.
 
-![Correlation matrix for top predictive features of number of planets.](figs/feat_imp_2png)
+![Correlation matrix for top predictive features of number of planets.](figs/feat_imp_2.png)
 
 We see that the top 5 features are more correlated with each other.
 
